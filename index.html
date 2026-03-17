@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML + CSS — Довідник з прикладами</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --bg2: #ffffff;
+      --text: #1a1a18;
+      --text2: #5a5a55;
+      --html: #c0390f;
+      --html-bg: #fff3ef;
+      --html-border: #f5c4b3;
+      --css: #8a5200;
+      --css-bg: #fff8ed;
+      --css-border: #fac775;
+      --code-bg: #1e1e1e;
+      --code-text: #d4d4d4;
+      --green: #1a6e47;
+      --accent: #2a5caa;
+      --border: #e0ddd6;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Literata', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ─── NAV ─── */
+    .toc {
+      position: sticky;
+      top: 0;
+      background: var(--text);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px 24px;
+      z-index: 100;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .toc a {
+      color: #aaa;
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover { background: #333; color: #fff; }
+
+    /* ─── LAYOUT ─── */
+    .page { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    .page-title {
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .page-sub {
+      font-size: 16px;
+      color: var(--text2);
+      margin-bottom: 56px;
+    }
+
+    /* ─── CHAPTER ─── */
+    .chapter { margin-bottom: 64px; }
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .chapter-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      min-width: 28px;
+    }
+    .chapter-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    /* ─── EXAMPLE CARD ─── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .badge-html { background: var(--html-bg); color: var(--html); border: 1px solid var(--html-border); }
+    .badge-css  { background: var(--css-bg);  color: var(--css);  border: 1px solid var(--css-border); }
+
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text2);
+      font-family: 'Literata', serif;
+    }
+
+    .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .card-body { grid-template-columns: 1fr; } }
+
+    .code-panel {
+      background: var(--code-bg);
+      padding: 16px 18px;
+      border-right: 1px solid #333;
+    }
+    .code-panel pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--code-text);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .kw { color: #569cd6; }
+    .at { color: #9cdcfe; }
+    .vl { color: #ce9178; }
+    .cm { color: #6a9955; }
+    .tg { color: #4ec9b0; }
+    .pr { color: #dcdcaa; }
+    .nm { color: #b5cea8; }
+
+    .preview-panel {
+      padding: 20px 22px;
+      background: #fff;
+    }
+    .preview-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #bbb;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* ─── PREVIEW RESETS (so examples look clean) ─── */
+    .preview { font-family: 'Literata', serif; font-size: 15px; color: var(--text); line-height: 1.6; }
+    .preview h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .preview h2 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    .preview h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .preview p  { margin-bottom: 8px; }
+    .preview ul, .preview ol { padding-left: 20px; margin-bottom: 8px; }
+    .preview li { margin-bottom: 3px; }
+    .preview a  { color: #2a5caa; }
+    .preview table { border-collapse: collapse; font-size: 14px; width: 100%; }
+    .preview th { background: #f0f0f0; padding: 6px 10px; border: 1px solid #ccc; text-align: left; }
+    .preview td { padding: 6px 10px; border: 1px solid #ccc; }
+    .preview input, .preview select, .preview textarea {
+      border: 1px solid #ccc; border-radius: 4px; padding: 5px 8px;
+      font-size: 14px; font-family: inherit; display: block; margin-bottom: 8px; width: 100%;
+    }
+    .preview button {
+      background: #2a5caa; color: white; border: none; border-radius: 5px;
+      padding: 7px 16px; font-size: 14px; cursor: pointer;
+    }
+    .preview .flex-demo { display: flex; gap: 10px; }
+    .preview .flex-demo div { background: #dbeafe; border: 1px solid #93c5fd; border-radius: 4px; padding: 8px 14px; font-size: 13px; }
+    .preview .grid-demo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .preview .grid-demo div { background: #fef3c7; border: 1px solid #fcd34d; border-radius: 4px; padding: 8px; font-size: 13px; text-align: center; }
+    .preview .box-model-demo {
+      background: #bfdbfe; padding: 16px; border: 4px solid #1d4ed8;
+      display: inline-block; margin: 4px;
+    }
+    .preview .box-model-demo span { background: #fff; display: block; padding: 8px 14px; font-size: 13px; }
+    .preview .pos-demo { position: relative; height: 80px; background: #f0fdf4; border: 1px dashed #86efac; border-radius: 4px; }
+    .preview .pos-demo .abs { position: absolute; top: 10px; right: 10px; background: #16a34a; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px; }
+    .preview .pos-demo .rel { position: relative; top: 20px; left: 20px; background: #4ade80; padding: 4px 10px; border-radius: 4px; font-size: 13px; display: inline-block; }
+    .preview .hover-demo a { color: #c0390f; transition: color 0.2s; text-decoration: none; border-bottom: 1px dashed; }
+    .preview .hover-demo a:hover { color: #2a5caa; }
+    .preview .pseudo-demo p::before { content: "▶ "; color: #8a5200; }
+    .preview .pseudo-demo p::after  { content: " ◀"; color: #8a5200; }
+    .preview .anim-demo .box {
+      width: 36px; height: 36px; background: #6366f1; border-radius: 4px;
+      animation: slide 2s ease-in-out infinite alternate;
+    }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(120px); } }
+    .preview .trans-demo button {
+      background: #6366f1; transition: transform 0.2s, background 0.2s;
+    }
+    .preview .trans-demo button:hover { background: #4f46e5; transform: scale(1.08); }
+    .preview .media-demo {
+      background: #fdf4ff; border: 1px solid #e9d5ff; border-radius: 6px;
+      padding: 10px 14px; font-size: 13px; color: #7e22ce;
+    }
+    .preview .var-demo {
+      --mycolor: #0d9488;
+      color: var(--mycolor);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .preview .overflow-demo {
+      width: 180px; height: 60px; overflow: hidden;
+      background: #fef9c3; border: 1px solid #fde047; border-radius: 4px;
+      padding: 6px; font-size: 13px;
+    }
+    .preview .border-demo div {
+      border: 3px solid #6366f1; border-radius: 12px;
+      padding: 8px 14px; font-size: 13px; display: inline-block;
+      background: #eef2ff;
+    }
+    .preview .shadow-demo div {
+      box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+      padding: 10px 16px; font-size: 13px; display: inline-block;
+      background: white; border-radius: 8px;
+    }
+    .preview .display-demo .blk { background: #dbeafe; border: 1px solid #93c5fd; padding: 6px 10px; font-size: 13px; margin-bottom: 6px; }
+    .preview .display-demo .inl { background: #fce7f3; border: 1px solid #f9a8d4; padding: 4px 8px; font-size: 13px; display: inline; }
+    .preview .display-demo .inl-blk { background: #d1fae5; border: 1px solid #6ee7b7; padding: 4px 8px; font-size: 13px; display: inline-block; width: 90px; text-align: center; }
+    .preview .specificity-demo .red { color: red; }
+    .preview .specificity-demo #blue { color: blue; }
+    .preview code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#s1">Структура</a>
+  <a href="#s2">Текст</a>
+  <a href="#s3">Списки</a>
+  <a href="#s4">Посилання/Зображення</a>
+  <a href="#s5">Семантика</a>
+  <a href="#s6">Форма</a>
+  <a href="#s7">Таблиця</a>
+  <a href="#s8">CSS-підключення</a>
+  <a href="#s9">Селектори</a>
+  <a href="#s10">Box Model</a>
+  <a href="#s11">Display</a>
+  <a href="#s12">Position</a>
+  <a href="#s13">Flexbox</a>
+  <a href="#s14">Grid</a>
+  <a href="#s15">Вигляд</a>
+  <a href="#s16">Псевдо</a>
+  <a href="#s17">Анімація</a>
+  <a href="#s18">Media</a>
+  <a href="#s19">Змінні</a>
+</nav>
+
+<div class="page">
+
+  <h1 class="page-title">HTML + CSS</h1>
+  <p class="page-sub">Довідник з живими прикладами — кожна команда + як виглядає у браузері</p>
+
+  <!-- ═══════════════════════════════ 1 ═══════════════════════════════ -->
+  <section class="chapter" id="s1">
+    <div class="chapter-head"><span class="chapter-num">01</span><span class="chapter-title">Структура HTML-документа</span></div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">&lt;!DOCTYPE html&gt; + скелет</span>
+        <span class="card-desc">— обов'язковий початок будь-якої сторінки</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">&lt;!-- Завжди першим рядком --&gt;</span>
+<span class="kw">&lt;!</span><span class="tg">DOCTYPE</span> <span class="at">html</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">html</span> <span class="at">lang</span>=<span class="vl">"uk"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">head</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">meta</span> <span class="at">name</span>=<span class="vl">"viewport"</span>
+      <span class="at">content</span>=<span class="vl">"width=device-width"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">title</span><span class="kw">&gt;</span>Назва вкладки<span class="kw">&lt;/</span><span class="tg">title</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">link</span> <span class="at">rel</span>=<span class="vl">"stylesheet"</span> <span class="at">href</span>=<span class="vl">"style.css"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/</span><span class="tg">head</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">body</span><span class="kw">&gt;</span>
+    <span class="cm">&lt;!-- весь видимий вміст тут --&gt;</span>
+  <span class="kw">&lt;/</span><span class="tg">body</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">html</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат у браузері</div>
+          <div class="preview">
+            <p>🗂 Вкладка браузера: <strong>«Назва вкладки»</strong></p>
+            <p style="margin-top:8px;font-size:13px;color:#888;">HEAD — невидимий (налаштування)<br>BODY — все що бачить користувач</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 2 ═══════════════════════════════ -->
+  <section class="chapter" id="s2">
+    <div class="chapter-head"><span class="chapter-num">02</span><span class="chapter-title">Текст і заголовки</span></div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">&lt;h1&gt; — &lt;h6&gt;</span>
+        <span class="card-desc">— заголовки за рівнем важливості</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="kw">&lt;</span><span class="tg">h1</span><span class="kw">&gt;</span>Заголовок 1 рівня<span class="kw">&lt;/</span><span class="tg">h1</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">h2</span><span class="kw">&gt;</span>Заголовок 2 рівня<span class="kw">&lt;/</span><span class="tg">h2</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">h3</span><span class="kw">&gt;</span>Заголовок 3 рівня<span class="kw">&lt;/</span><span class="tg">h3</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview"><h1>Заголовок 1</h1><h2>Заголовок 2</h2><h3>Заголовок 3</h3></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">&lt;p&gt; &lt;br&gt; &lt;strong&gt; &lt;em&gt; &lt;span&gt;</span>
+        <span class="card-desc">— текстові елементи</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="kw">&lt;</span><span class="tg">p</span><span class="kw">&gt;</span>Звичайний параграф.<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">p</span><span class="kw">&gt;</span>Рядок один.<span class="kw">&lt;</span><span class="tg">br</span><span class="kw">&gt;</span>Рядок два.<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">p</span><span class="kw">&gt;</span>Це <span class="kw">&lt;</span><span class="tg">strong</span><span class="kw">&gt;</span>жирне<span class="kw">&lt;/</span><span class="tg">strong</span><span class="kw">&gt;</span> слово.<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">p</span><span class="kw">&gt;</span>Це <span class="kw">&lt;</span><span class="tg">em</span><span class="kw">&gt;</span>курсив<span class="kw">&lt;/</span><span class="tg">em</span><span class="kw">&gt;</span>.<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">p</span><span class="kw">&gt;</span>Це <span class="kw">&lt;</span><span class="tg">span</span> <span class="at">style</span>=<span class="vl">"color:red"</span><span class="kw">&gt;</span>червоне<span class="kw">&lt;/</span><span class="tg">span</span><span class="kw">&gt;</span> слово.<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <p>Звичайний параграф.</p>
+            <p>Рядок один.<br>Рядок два.</p>
+            <p>Це <strong>жирне</strong> слово.</p>
+            <p>Це <em>курсив</em>.</p>
+            <p>Це <span style="color:red">червоне</span> слово.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 3 ═══════════════════════════════ -->
+  <section class="chapter" id="s3">
+    <div class="chapter-head"><span class="chapter-num">03</span><span class="chapter-title">Списки</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">&lt;ul&gt; &lt;ol&gt; &lt;li&gt;</span>
+        <span class="card-desc">— маркований і нумерований список</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">&lt;!-- Маркований --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">ul</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">li</span><span class="kw">&gt;</span>HTML<span class="kw">&lt;/</span><span class="tg">li</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">li</span><span class="kw">&gt;</span>CSS<span class="kw">&lt;/</span><span class="tg">li</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">ul</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Нумерований --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">ol</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">li</span><span class="kw">&gt;</span>Відкрити редактор<span class="kw">&lt;/</span><span class="tg">li</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">li</span><span class="kw">&gt;</span>Написати код<span class="kw">&lt;/</span><span class="tg">li</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">ol</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <ul><li>HTML</li><li>CSS</li></ul>
+            <ol style="margin-top:10px"><li>Відкрити редактор</li><li>Написати код</li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 4 ═══════════════════════════════ -->
+  <section class="chapter" id="s4">
+    <div class="chapter-head"><span class="chapter-num">04</span><span class="chapter-title">Посилання та зображення</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">&lt;a&gt; &lt;img&gt;</span>
+        <span class="card-desc">— навігація і медіа</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">&lt;!-- Посилання --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">a</span> <span class="at">href</span>=<span class="vl">"https://google.com"</span><span class="kw">&gt;</span>
+  Google
+<span class="kw">&lt;/</span><span class="tg">a</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Нова вкладка --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">a</span> <span class="at">href</span>=<span class="vl">"page.html"</span>
+   <span class="at">target</span>=<span class="vl">"_blank"</span><span class="kw">&gt;</span>
+  Відкрити в новій вкладці
+<span class="kw">&lt;/</span><span class="tg">a</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Зображення --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span>
+     <span class="at">alt</span>=<span class="vl">"Опис фото"</span>
+     <span class="at">width</span>=<span class="vl">"200"</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <p><a href="https://google.com">Google</a></p>
+            <p style="margin-top:8px"><a href="#" target="_blank">Відкрити в новій вкладці ↗</a></p>
+            <p style="margin-top:10px;font-size:13px;color:#888;">📷 [зображення] — відображається якщо є файл photo.jpg</p>
+            <div style="width:100px;height:60px;background:#f0f0f0;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;border-radius:4px;margin-top:4px;">Опис фото</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 5 ═══════════════════════════════ -->
+  <section class="chapter" id="s5">
+    <div class="chapter-head"><span class="chapter-num">05</span><span class="chapter-title">Семантичні теги</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">header nav main section article aside footer div</span>
+        <span class="card-desc">— структура сторінки</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="kw">&lt;</span><span class="tg">header</span><span class="kw">&gt;</span>Шапка / логотип<span class="kw">&lt;/</span><span class="tg">header</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">nav</span><span class="kw">&gt;</span>Навігація / меню<span class="kw">&lt;/</span><span class="tg">nav</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">main</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">section</span><span class="kw">&gt;</span>Секція<span class="kw">&lt;/</span><span class="tg">section</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">article</span><span class="kw">&gt;</span>Стаття<span class="kw">&lt;/</span><span class="tg">article</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">aside</span><span class="kw">&gt;</span>Бічна панель<span class="kw">&lt;/</span><span class="tg">aside</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">main</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">footer</span><span class="kw">&gt;</span>Підвал<span class="kw">&lt;/</span><span class="tg">footer</span><span class="kw">&gt;</span>
+<span class="kw">&lt;</span><span class="tg">div</span><span class="kw">&gt;</span>Нейтральний блок<span class="kw">&lt;/</span><span class="tg">div</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Схема</div>
+          <div style="font-size:12px;font-family:'JetBrains Mono',monospace;line-height:1.8;">
+            <div style="background:#dbeafe;border:1px solid #93c5fd;padding:4px 10px;border-radius:4px;margin-bottom:3px;">📌 header</div>
+            <div style="background:#fef3c7;border:1px solid #fcd34d;padding:4px 10px;border-radius:4px;margin-bottom:3px;">🔗 nav</div>
+            <div style="background:#f0fdf4;border:1px solid #86efac;padding:6px 10px;border-radius:4px;margin-bottom:3px;">
+              <div style="margin-bottom:3px">main</div>
+              <div style="padding-left:12px">
+                <div style="background:#ecfdf5;border:1px solid #6ee7b7;padding:3px 8px;border-radius:3px;margin-bottom:2px;">section</div>
+                <div style="background:#fdf4ff;border:1px solid #e9d5ff;padding:3px 8px;border-radius:3px;margin-bottom:2px;">article</div>
+                <div style="background:#fff7ed;border:1px solid #fdba74;padding:3px 8px;border-radius:3px;">aside</div>
+              </div>
+            </div>
+            <div style="background:#f1f5f9;border:1px solid #cbd5e1;padding:4px 10px;border-radius:4px;">🔻 footer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 6 ═══════════════════════════════ -->
+  <section class="chapter" id="s6">
+    <div class="chapter-head"><span class="chapter-num">06</span><span class="chapter-title">Форми</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">form input label button select textarea</span>
+        <span class="card-desc">— введення даних</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="kw">&lt;</span><span class="tg">form</span> <span class="at">action</span>=<span class="vl">"send.php"</span> <span class="at">method</span>=<span class="vl">"post"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;</span><span class="tg">label</span> <span class="at">for</span>=<span class="vl">"name"</span><span class="kw">&gt;</span>Ім'я<span class="kw">&lt;/</span><span class="tg">label</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">input</span> <span class="at">type</span>=<span class="vl">"text"</span> <span class="at">id</span>=<span class="vl">"name"</span>
+         <span class="at">placeholder</span>=<span class="vl">"Введіть ім'я"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;</span><span class="tg">label</span> <span class="at">for</span>=<span class="vl">"email"</span><span class="kw">&gt;</span>Email<span class="kw">&lt;/</span><span class="tg">label</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">input</span> <span class="at">type</span>=<span class="vl">"email"</span> <span class="at">id</span>=<span class="vl">"email"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;</span><span class="tg">label</span> <span class="at">for</span>=<span class="vl">"msg"</span><span class="kw">&gt;</span>Повідомлення<span class="kw">&lt;/</span><span class="tg">label</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">textarea</span> <span class="at">id</span>=<span class="vl">"msg"</span> <span class="at">rows</span>=<span class="vl">"3"</span><span class="kw">&gt;&lt;/</span><span class="tg">textarea</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;</span><span class="tg">select</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">option</span><span class="kw">&gt;</span>Вибір 1<span class="kw">&lt;/</span><span class="tg">option</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">option</span><span class="kw">&gt;</span>Вибір 2<span class="kw">&lt;/</span><span class="tg">option</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/</span><span class="tg">select</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;</span><span class="tg">button</span> <span class="at">type</span>=<span class="vl">"submit"</span><span class="kw">&gt;</span>Надіслати<span class="kw">&lt;/</span><span class="tg">button</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">form</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <label for="ex-name" style="font-size:13px;font-weight:600">Ім'я</label>
+            <input type="text" id="ex-name" placeholder="Введіть ім'я">
+            <label for="ex-email" style="font-size:13px;font-weight:600">Email</label>
+            <input type="email" id="ex-email" placeholder="email@example.com">
+            <label style="font-size:13px;font-weight:600">Повідомлення</label>
+            <textarea rows="2" style="resize:vertical"></textarea>
+            <select style="margin-bottom:10px"><option>Вибір 1</option><option>Вибір 2</option></select>
+            <button type="button">Надіслати</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 7 ═══════════════════════════════ -->
+  <section class="chapter" id="s7">
+    <div class="chapter-head"><span class="chapter-num">07</span><span class="chapter-title">Таблиця</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-html">HTML</span>
+        <span class="card-tag">table thead tbody tr th td</span>
+        <span class="card-desc">— табличні дані</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="kw">&lt;</span><span class="tg">table</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">thead</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">tr</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">th</span><span class="kw">&gt;</span>Ім'я<span class="kw">&lt;/</span><span class="tg">th</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">th</span><span class="kw">&gt;</span>Оцінка<span class="kw">&lt;/</span><span class="tg">th</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;/</span><span class="tg">tr</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/</span><span class="tg">thead</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;</span><span class="tg">tbody</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">tr</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">td</span><span class="kw">&gt;</span>Аня<span class="kw">&lt;/</span><span class="tg">td</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">td</span><span class="kw">&gt;</span>12<span class="kw">&lt;/</span><span class="tg">td</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;/</span><span class="tg">tr</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;</span><span class="tg">tr</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">td</span><span class="kw">&gt;</span>Петро<span class="kw">&lt;/</span><span class="tg">td</span><span class="kw">&gt;</span>
+      <span class="kw">&lt;</span><span class="tg">td</span><span class="kw">&gt;</span>10<span class="kw">&lt;/</span><span class="tg">td</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;/</span><span class="tg">tr</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;/</span><span class="tg">tbody</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/</span><span class="tg">table</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <table><thead><tr><th>Ім'я</th><th>Оцінка</th></tr></thead><tbody><tr><td>Аня</td><td>12</td></tr><tr><td>Петро</td><td>10</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 8 ═══════════════════════════════ -->
+  <section class="chapter" id="s8">
+    <div class="chapter-head"><span class="chapter-num">08</span><span class="chapter-title">CSS — способи підключення</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">Зовнішній / &lt;style&gt; / inline</span>
+        <span class="card-desc">— три способи, різні пріоритети</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">&lt;!-- 1. Зовнішній файл (найкраще) --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">link</span> <span class="at">rel</span>=<span class="vl">"stylesheet"</span>
+      <span class="at">href</span>=<span class="vl">"style.css"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- 2. Тег style у head --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">style</span><span class="kw">&gt;</span>
+  <span class="pr">p</span> { <span class="at">color</span>: <span class="nm">blue</span>; }
+<span class="kw">&lt;/</span><span class="tg">style</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- 3. Інлайн (найвищий пріоритет) --&gt;</span>
+<span class="kw">&lt;</span><span class="tg">p</span> <span class="at">style</span>=<span class="vl">"color: red"</span><span class="kw">&gt;</span>
+  Текст
+<span class="kw">&lt;/</span><span class="tg">p</span><span class="kw">&gt;</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Пріоритет (хто перемагає)</div>
+          <div class="preview">
+            <div style="font-size:13px;line-height:2">
+              <div style="display:flex;align-items:center;gap:8px"><span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:3px;font-family:monospace;font-size:12px">style=""</span> → найвищий</div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:3px;font-family:monospace;font-size:12px">#id { }</span> → дуже високий</div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:3px;font-family:monospace;font-size:12px">.клас { }</span> → середній</div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:3px;font-family:monospace;font-size:12px">тег { }</span> → базовий</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 9 ═══════════════════════════════ -->
+  <section class="chapter" id="s9">
+    <div class="chapter-head"><span class="chapter-num">09</span><span class="chapter-title">CSS — Селектори</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">тег .клас #id нащадок > прямий</span>
+        <span class="card-desc">— як вибрати потрібний елемент</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* Тег — всі &lt;p&gt; */</span>
+<span class="pr">p</span> { <span class="at">color</span>: <span class="nm">navy</span>; }
+
+<span class="cm">/* Клас — елементи з class="red" */</span>
+<span class="pr">.red</span> { <span class="at">color</span>: <span class="nm">red</span>; }
+
+<span class="cm">/* ID — один унікальний */</span>
+<span class="pr">#blue</span> { <span class="at">color</span>: <span class="nm">blue</span>; }
+
+<span class="cm">/* Нащадковий */</span>
+<span class="pr">div p</span> { <span class="at">font-weight</span>: <span class="nm">bold</span>; }
+
+<span class="cm">/* Прямий нащадок */</span>
+<span class="pr">ul > li</span> { <span class="at">list-style</span>: <span class="nm">square</span>; }
+
+<span class="cm">/* Кілька разом */</span>
+<span class="pr">h1, h2</span> { <span class="at">font-family</span>: <span class="nm">serif</span>; }</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview specificity-demo">
+            <p>Параграф (тег p → navy)</p>
+            <p class="red">Клас .red → червоний</p>
+            <p id="blue">ID #blue → синій</p>
+            <div><p style="font-weight:bold">p всередині div → жирний</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 10 ═══════════════════════════════ -->
+  <section class="chapter" id="s10">
+    <div class="chapter-head"><span class="chapter-num">10</span><span class="chapter-title">CSS — Box Model</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">margin padding border width height box-sizing</span>
+        <span class="card-desc">— як розраховується розмір</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="pr">.box</span> {
+  <span class="at">width</span>: <span class="nm">200px</span>;
+  <span class="at">height</span>: <span class="nm">80px</span>;
+
+  <span class="cm">/* відступ зовні */</span>
+  <span class="at">margin</span>: <span class="nm">16px</span>;
+
+  <span class="cm">/* відступ всередині */</span>
+  <span class="at">padding</span>: <span class="nm">12px 20px</span>;
+
+  <span class="cm">/* рамка */</span>
+  <span class="at">border</span>: <span class="nm">3px solid #1d4ed8</span>;
+
+  <span class="cm">/* width включає padding+border */</span>
+  <span class="at">box-sizing</span>: <span class="nm">border-box</span>;
+
+  <span class="at">background</span>: <span class="nm">#bfdbfe</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div style="margin:4px;display:inline-block">
+              <div style="background:#fde68a;padding:12px;font-size:11px;color:#92400e;text-align:center;border-radius:4px">
+                margin (зовні)
+                <div style="background:#86efac;padding:10px;margin-top:6px;border-radius:3px">
+                  padding (всередині)
+                  <div style="background:#fff;border:3px solid #1d4ed8;padding:8px;margin-top:6px;font-size:13px;text-align:center;border-radius:2px">
+                    content
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 11 ═══════════════════════════════ -->
+  <section class="chapter" id="s11">
+    <div class="chapter-head"><span class="chapter-num">11</span><span class="chapter-title">CSS — Display</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">block inline inline-block none</span>
+        <span class="card-desc">— як елемент займає місце</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* Блочний — на весь рядок */</span>
+<span class="pr">.blk</span> { <span class="at">display</span>: <span class="nm">block</span>; }
+
+<span class="cm">/* Inline — разом в рядку */</span>
+<span class="pr">.inl</span> { <span class="at">display</span>: <span class="nm">inline</span>; }
+
+<span class="cm">/* Inline-block — як inline,
+   але можна задати ширину */</span>
+<span class="pr">.inl-blk</span> {
+  <span class="at">display</span>: <span class="nm">inline-block</span>;
+  <span class="at">width</span>: <span class="nm">90px</span>;
+}
+
+<span class="cm">/* Сховати елемент */</span>
+<span class="pr">.hidden</span> { <span class="at">display</span>: <span class="nm">none</span>; }</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview display-demo">
+            <div class="blk">block (рядок)</div>
+            <div class="blk">block (новий рядок)</div>
+            <span class="inl">inline</span> <span class="inl">inline</span> <span class="inl">inline</span>
+            <div style="margin-top:8px">
+              <span class="inl-blk">inline-block</span>
+              <span class="inl-blk">inline-block</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 12 ═══════════════════════════════ -->
+  <section class="chapter" id="s12">
+    <div class="chapter-head"><span class="chapter-num">12</span><span class="chapter-title">CSS — Position</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">static relative absolute fixed sticky</span>
+        <span class="card-desc">— де стоїть елемент</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* За замовчуванням */</span>
+<span class="pr">.a</span> { <span class="at">position</span>: <span class="nm">static</span>; }
+
+<span class="cm">/* Зміщення від свого місця */</span>
+<span class="pr">.b</span> {
+  <span class="at">position</span>: <span class="nm">relative</span>;
+  <span class="at">top</span>: <span class="nm">20px</span>;
+  <span class="at">left</span>: <span class="nm">20px</span>;
+}
+
+<span class="cm">/* Відносно батьківського
+   (батько — relative) */</span>
+<span class="pr">.c</span> {
+  <span class="at">position</span>: <span class="nm">absolute</span>;
+  <span class="at">top</span>: <span class="nm">10px</span>;
+  <span class="at">right</span>: <span class="nm">10px</span>;
+}
+
+<span class="cm">/* Прилипає при скролі */</span>
+<span class="pr">.d</span> {
+  <span class="at">position</span>: <span class="nm">sticky</span>;
+  <span class="at">top</span>: <span class="nm">0</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div class="pos-demo">
+              <div class="rel">relative (+20px зліва)</div>
+              <div class="abs">absolute (top:10 right:10)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 13 ═══════════════════════════════ -->
+  <section class="chapter" id="s13">
+    <div class="chapter-head"><span class="chapter-num">13</span><span class="chapter-title">CSS — Flexbox</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">display:flex flex-direction justify-content align-items gap</span>
+        <span class="card-desc">— гнучке розташування</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="pr">.container</span> {
+  <span class="at">display</span>: <span class="nm">flex</span>;
+  <span class="at">flex-direction</span>: <span class="nm">row</span>; <span class="cm">/* або column */</span>
+  <span class="at">justify-content</span>: <span class="nm">space-between</span>;
+  <span class="at">align-items</span>: <span class="nm">center</span>;
+  <span class="at">flex-wrap</span>: <span class="nm">wrap</span>;
+  <span class="at">gap</span>: <span class="nm">12px</span>;
+}
+
+<span class="cm">/* justify-content:</span>
+<span class="cm">   flex-start | center | flex-end</span>
+<span class="cm">   space-between | space-around */</span>
+
+<span class="cm">/* align-items:</span>
+<span class="cm">   flex-start | center | flex-end</span>
+<span class="cm">   stretch */</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат (space-between)</div>
+          <div class="preview">
+            <div class="flex-demo" style="justify-content:space-between">
+              <div>A</div><div>B</div><div>C</div>
+            </div>
+            <div class="preview-label" style="margin-top:12px">center</div>
+            <div class="flex-demo" style="justify-content:center">
+              <div>A</div><div>B</div><div>C</div>
+            </div>
+            <div class="preview-label" style="margin-top:12px">column</div>
+            <div class="flex-demo" style="flex-direction:column;gap:6px">
+              <div>A</div><div>B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 14 ═══════════════════════════════ -->
+  <section class="chapter" id="s14">
+    <div class="chapter-head"><span class="chapter-num">14</span><span class="chapter-title">CSS — Grid</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">display:grid grid-template-columns fr gap</span>
+        <span class="card-desc">— сіткове розташування</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="pr">.grid</span> {
+  <span class="at">display</span>: <span class="nm">grid</span>;
+
+  <span class="cm">/* 3 рівних колонки */</span>
+  <span class="at">grid-template-columns</span>:
+    <span class="nm">1fr 1fr 1fr</span>;
+
+  <span class="cm">/* або через repeat() */</span>
+  <span class="at">grid-template-columns</span>:
+    <span class="nm">repeat(3, 1fr)</span>;
+
+  <span class="cm">/* авто-заповнення */</span>
+  <span class="at">grid-template-columns</span>:
+    <span class="nm">repeat(auto-fill, minmax(120px, 1fr))</span>;
+
+  <span class="at">gap</span>: <span class="nm">12px</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат (3 колонки)</div>
+          <div class="preview">
+            <div class="grid-demo">
+              <div>1</div><div>2</div><div>3</div>
+              <div>4</div><div>5</div><div>6</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 15 ═══════════════════════════════ -->
+  <section class="chapter" id="s15">
+    <div class="chapter-head"><span class="chapter-num">15</span><span class="chapter-title">CSS — Вигляд елементів</span></div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">color background border border-radius box-shadow</span>
+        <span class="card-desc">— колір, рамки, тіні</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="pr">.el</span> {
+  <span class="at">color</span>: <span class="nm">#333</span>;          <span class="cm">/* колір тексту */</span>
+  <span class="at">background-color</span>: <span class="nm">#eef2ff</span>;
+  <span class="at">background-image</span>:
+    <span class="nm">url("bg.jpg")</span>;
+
+  <span class="at">border</span>: <span class="nm">2px solid #6366f1</span>;
+  <span class="at">border-radius</span>: <span class="nm">12px</span>;
+
+  <span class="at">box-shadow</span>:
+    <span class="nm">4px 4px 12px rgba(0,0,0,.15)</span>;
+
+  <span class="at">width</span>: <span class="nm">200px</span>;
+  <span class="at">height</span>: <span class="nm">80px</span>;
+  <span class="at">overflow</span>: <span class="nm">hidden</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div class="border-demo"><div>border + border-radius</div></div>
+            <div class="shadow-demo" style="margin-top:12px"><div>box-shadow</div></div>
+            <div class="overflow-demo" style="margin-top:12px">Дуже довгий текст що не вміщується в контейнер і обрізається через overflow: hidden</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">font-family font-size font-weight line-height text-align</span>
+        <span class="card-desc">— типографіка</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="pr">p</span> {
+  <span class="at">font-family</span>: <span class="vl">'Georgia'</span>, <span class="nm">serif</span>;
+  <span class="at">font-size</span>: <span class="nm">18px</span>;
+  <span class="at">font-weight</span>: <span class="nm">700</span>;  <span class="cm">/* 400 норм, 700 жирний */</span>
+  <span class="at">line-height</span>: <span class="nm">1.6</span>;
+  <span class="at">text-align</span>: <span class="nm">center</span>;
+  <span class="at">letter-spacing</span>: <span class="nm">0.05em</span>;
+  <span class="at">text-decoration</span>: <span class="nm">underline</span>;
+  <span class="at">text-transform</span>: <span class="nm">uppercase</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <p style="font-family:Georgia,serif;font-size:18px;font-weight:700;line-height:1.6;text-align:center;letter-spacing:0.05em">Текст з усіма стилями</p>
+            <p style="margin-top:8px;font-size:13px;text-decoration:underline">text-decoration: underline</p>
+            <p style="font-size:13px;text-transform:uppercase;letter-spacing:0.1em">text-transform: uppercase</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 16 ═══════════════════════════════ -->
+  <section class="chapter" id="s16">
+    <div class="chapter-head"><span class="chapter-num">16</span><span class="chapter-title">CSS — Псевдокласи та псевдоелементи</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">:hover :focus :first-child ::before ::after</span>
+        <span class="card-desc">— стилі для стану і вставки</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* При наведенні миші */</span>
+<span class="pr">a:hover</span> { <span class="at">color</span>: <span class="nm">red</span>; }
+
+<span class="cm">/* При фокусі (tab або клік) */</span>
+<span class="pr">input:focus</span> {
+  <span class="at">outline</span>: <span class="nm">2px solid blue</span>;
+}
+
+<span class="cm">/* Перший дочірній елемент */</span>
+<span class="pr">li:first-child</span> {
+  <span class="at">font-weight</span>: <span class="nm">bold</span>;
+}
+
+<span class="cm">/* Вставка перед елементом */</span>
+<span class="pr">p::before</span> {
+  <span class="at">content</span>: <span class="vl">"▶ "</span>;
+  <span class="at">color</span>: <span class="nm">orange</span>;
+}
+
+<span class="cm">/* Вставка після */</span>
+<span class="pr">p::after</span> {
+  <span class="at">content</span>: <span class="vl">" ◀"</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div class="hover-demo">
+              <p><a href="#">Наведи мишу → змінить колір</a></p>
+            </div>
+            <div class="pseudo-demo" style="margin-top:10px">
+              <p>Текст з ::before та ::after</p>
+            </div>
+            <ul style="margin-top:10px;padding-left:18px;font-size:14px">
+              <li style="font-weight:bold">first-child — жирний</li>
+              <li>звичайний</li>
+              <li>звичайний</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 17 ═══════════════════════════════ -->
+  <section class="chapter" id="s17">
+    <div class="chapter-head"><span class="chapter-num">17</span><span class="chapter-title">CSS — Transition та Animation</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">transition @keyframes animation</span>
+        <span class="card-desc">— плавні переходи та анімація</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* Плавний перехід при hover */</span>
+<span class="pr">button</span> {
+  <span class="at">transition</span>: <span class="nm">background 0.3s,
+              transform 0.2s</span>;
+}
+<span class="pr">button:hover</span> {
+  <span class="at">transform</span>: <span class="nm">scale(1.1)</span>;
+  <span class="at">background</span>: <span class="nm">darkblue</span>;
+}
+
+<span class="cm">/* Анімація */</span>
+<span class="pr">@keyframes slide</span> {
+  <span class="pr">from</span> { <span class="at">transform</span>: <span class="nm">translateX(0)</span>; }
+  <span class="pr">to</span>   { <span class="at">transform</span>: <span class="nm">translateX(100px)</span>; }
+}
+
+<span class="pr">.box</span> {
+  <span class="at">animation</span>: <span class="nm">slide 2s ease-in-out
+              infinite alternate</span>;
+}</pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div class="trans-demo">
+              <button>Наведи мишу → scale</button>
+            </div>
+            <div class="anim-demo" style="margin-top:16px;padding:8px;background:#f5f3ff;border-radius:6px;overflow:hidden">
+              <div class="box"></div>
+            </div>
+            <p style="font-size:12px;color:#888;margin-top:6px">Рухомий квадрат (@keyframes)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 18 ═══════════════════════════════ -->
+  <section class="chapter" id="s18">
+    <div class="chapter-head"><span class="chapter-num">18</span><span class="chapter-title">CSS — @media (адаптивність)</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">@media max-width min-width</span>
+        <span class="card-desc">— різні стилі для різних екранів</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* Desktop-first: стилі для малих */</span>
+<span class="pr">@media</span> (<span class="at">max-width</span>: <span class="nm">768px</span>) {
+  <span class="pr">.container</span> {
+    <span class="at">flex-direction</span>: <span class="nm">column</span>;
+  }
+}
+
+<span class="cm">/* Mobile-first: стилі для великих */</span>
+<span class="pr">@media</span> (<span class="at">min-width</span>: <span class="nm">768px</span>) {
+  <span class="pr">.sidebar</span> {
+    <span class="at">display</span>: <span class="nm">block</span>;
+  }
+}
+
+<span class="cm">/* Типові брейкпоінти:
+   ≤ 480px  → телефон
+   ≤ 768px  → планшет
+   ≤ 1024px → ноутбук
+   > 1024px → десктоп */</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Приклад</div>
+          <div class="preview">
+            <div class="media-demo">
+              📱 Спробуй звузити вікно браузера — стилі змінюються!
+            </div>
+            <p style="font-size:13px;color:#888;margin-top:10px">Поточна ширина: <strong id="vw-display"></strong></p>
+            <script>
+              function updateVW() {
+                var el = document.getElementById('vw-display');
+                if(el) el.textContent = window.innerWidth + 'px';
+              }
+              updateVW();
+              window.addEventListener('resize', updateVW);
+            </script>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ 19 ═══════════════════════════════ -->
+  <section class="chapter" id="s19">
+    <div class="chapter-head"><span class="chapter-num">19</span><span class="chapter-title">CSS — Змінні (Custom Properties)</span></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-css">CSS</span>
+        <span class="card-tag">--variable var()</span>
+        <span class="card-desc">— повторне використання значень</span>
+      </div>
+      <div class="card-body">
+        <div class="code-panel"><pre><span class="cm">/* Оголошення у :root (глобальні) */</span>
+<span class="pr">:root</span> {
+  <span class="at">--primary</span>: <span class="nm">#0d9488</span>;
+  <span class="at">--font-big</span>: <span class="nm">24px</span>;
+  <span class="at">--spacing</span>: <span class="nm">16px</span>;
+}
+
+<span class="cm">/* Використання */</span>
+<span class="pr">h2</span> {
+  <span class="at">color</span>: <span class="nm">var(--primary)</span>;
+  <span class="at">font-size</span>: <span class="nm">var(--font-big)</span>;
+  <span class="at">margin-bottom</span>: <span class="nm">var(--spacing)</span>;
+}
+
+<span class="cm">/* Зміна однієї змінної →
+   всі елементи оновляться */</span></pre></div>
+        <div class="preview-panel">
+          <div class="preview-label">Результат</div>
+          <div class="preview">
+            <div class="var-demo">Колір з --primary змінної</div>
+            <p style="margin-top:10px;font-size:13px;color:#888">Зміни <code>--primary</code> в одному місці → всі елементи що використовують var(--primary) оновляться автоматично.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
